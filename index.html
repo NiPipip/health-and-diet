@@ -208,14 +208,12 @@ function weekday(ds){return WD[parseDS(ds).getDay()];}
 function monthDay(ds){const d=parseDS(ds);return (d.getMonth()+1)+'月'+d.getDate()+'日';}
 function uid(){return Math.random().toString(36).slice(2,9);}
 
-/* 食物库 */
 const FOOD_DB=[
 {n:'米饭',k:116,p:150},{n:'白粥',k:46,p:250},{n:'小米粥',k:46,p:250},{n:'馒头',k:223,p:100},{n:'花卷',k:217,p:100},{n:'面条(煮)',k:110,p:200},{n:'全麦面包',k:246,p:60},{n:'吐司',k:290,p:50},{n:'燕麦片(干)',k:367,p:40},{n:'玉米',k:112,p:150},{n:'红薯',k:86,p:150},{n:'紫薯',k:82,p:150},{n:'土豆',k:77,p:150},{n:'肉包子',k:227,p:100},{n:'饺子',k:200,p:150},{n:'馄饨',k:190,p:150},{n:'鸡蛋',k:144,p:55},{n:'水煮蛋',k:144,p:55},{n:'煎蛋',k:196,p:60},{n:'鸡胸肉',k:133,p:100},{n:'鸡腿肉',k:181,p:100},{n:'瘦猪肉',k:143,p:100},{n:'牛肉',k:106,p:100},{n:'鱼',k:100,p:100},{n:'虾',k:93,p:100},{n:'豆腐',k:82,p:100},{n:'豆浆',k:31,p:250},{n:'牛奶',k:54,p:250},{n:'脱脂牛奶',k:34,p:250},{n:'酸奶',k:72,p:150},{n:'无糖酸奶',k:60,p:150},{n:'火腿肠',k:212,p:50},{n:'豆干',k:140,p:50},{n:'西兰花',k:36,p:100},{n:'菠菜',k:28,p:100},{n:'生菜',k:15,p:100},{n:'白菜',k:17,p:100},{n:'番茄',k:20,p:150},{n:'黄瓜',k:16,p:150},{n:'胡萝卜',k:39,p:100},{n:'茄子',k:21,p:100},{n:'青椒',k:22,p:100},{n:'蘑菇',k:20,p:100},{n:'冬瓜',k:11,p:100},{n:'芹菜',k:14,p:100},{n:'豆芽',k:18,p:100},{n:'炒青菜',k:60,p:150},{n:'凉拌菜',k:45,p:150},{n:'油麦菜',k:25,p:150},{n:'苹果',k:52,p:200},{n:'香蕉',k:89,p:120},{n:'橙子',k:47,p:200},{n:'西瓜',k:30,p:300},{n:'葡萄',k:44,p:150},{n:'草莓',k:32,p:150},{n:'蓝莓',k:57,p:100},{n:'猕猴桃',k:61,p:100},{n:'梨',k:50,p:200},{n:'桃子',k:42,p:180},{n:'火龙果',k:55,p:200},{n:'杏仁',k:578,p:20},{n:'核桃',k:646,p:20},{n:'花生',k:567,p:20},{n:'薯片',k:548,p:50},{n:'巧克力',k:586,p:30},{n:'饼干',k:435,p:30},{n:'蛋糕',k:347,p:80},{n:'冰淇淋',k:207,p:100},{n:'奶茶(全糖)',k:80,p:500},{n:'奶茶(无糖)',k:35,p:500},{n:'可乐',k:43,p:330},{n:'果汁',k:45,p:250},{n:'方便面',k:472,p:100},{n:'汉堡',k:295,p:110},{n:'炸鸡',k:279,p:150},{n:'披萨',k:268,p:120},{n:'炒饭',k:180,p:250},{n:'炒面',k:190,p:250},{n:'红烧肉',k:470,p:100},{n:'麻辣烫',k:120,p:400},{n:'米线',k:120,p:400},{n:'三明治',k:240,p:150},{n:'寿司',k:150,p:180},{n:'煎饼果子',k:260,p:200},{n:'食用油',k:899,p:10},{n:'沙拉酱',k:724,p:15},{n:'紫菜蛋花汤',k:25,p:250},{n:'鸡汤',k:40,p:250},{n:'咖啡(无糖)',k:2,p:250},{n:'米汤',k:12,p:250},{n:'蔬菜汤',k:25,p:300},{n:'椰子水',k:19,p:200},{n:'蛋白粉',k:380,p:30},{n:'果蔬昔',k:60,p:300},{n:'鲜榨苹果汁',k:46,p:200}
 ];
 const FOOD_MAP={}; FOOD_DB.forEach(f=>FOOD_MAP[f.n]=f);
 const MET_DB=[{n:'散步',m:3.5},{n:'快走',m:4.3},{n:'慢跑',m:7.0},{n:'跑步 8km/h',m:8.3},{n:'跳绳',m:11.0},{n:'开合跳',m:8.0},{n:'HIIT',m:8.0},{n:'力量训练',m:3.5},{n:'深蹲',m:5.0},{n:'俯卧撑',m:3.8},{n:'平板支撑',m:3.0},{n:'瑜伽',m:2.5},{n:'拉伸',m:2.3},{n:'健身操',m:7.3},{n:'游泳',m:6.0},{n:'骑行',m:5.0},{n:'爬楼梯',m:4.0},{n:'羽毛球',m:5.5},{n:'跳舞',m:5.0},{n:'普拉提',m:3.0}];
 
-/* 推荐食谱（默认不含用户忌口，实际显示时会再按个人忌口过滤） */
 const MENU_DB=[
 {name:'清爽均衡日',
 breakfast:{kcal:340,items:[{n:'燕麦牛奶粥（燕麦40g + 牛奶250ml）',how:'燕麦加牛奶小火煮 3 分钟，边煮边搅防糊底。'},{n:'水煮蛋 1 个',how:'冷水下锅，水开转中小火煮 8 分钟。'},{n:'苹果 1 个（中）',how:'洗净带皮直接吃。'}]},
@@ -260,7 +258,6 @@ const LIQUID_MENU=[
 const MANTOU_MENU={name:'馒头断日',breakfast:{kcal:223,items:[{n:'中等馒头 1 个（约 100g）',how:'蒸热吃，不加酱不夹菜。'},{n:'温水 300ml',how:'小口慢喝。'}]},lunch:{kcal:223,items:[{n:'中等馒头 1 个（约 100g）',how:'蒸热吃，不加油盐。'},{n:'温水 300ml',how:'餐前餐后分开喝。'}]},dinner:{kcal:223,items:[{n:'中等馒头 1 个（约 100g）',how:'细嚼慢咽。'},{n:'温水 300ml',how:'慢慢喝。'}]},snack:{kcal:0,items:[{n:'温水 / 淡茶（不限量）',how:'少量多次，不要浓茶咖啡。'}]}};
 const CHEAT_MENU={name:'放纵餐日 · 每周日',breakfast:{kcal:360,items:[{n:'全麦面包 2 片',how:'干烤 1 分钟。'},{n:'水煮蛋 1 个',how:'水开煮 8 分钟。'},{n:'牛奶 250ml',how:'温一下喝。'}]},lunch:{kcal:900,items:[{n:'放纵一餐 · 自由选择',how:'选一顿吃，八分饱就停，不要吃到撑。'},{n:'先吃蔬菜 1 份',how:'先菜后肉，能少吃不少热量。'},{n:'温水 300ml',how:'餐前喝增加饱腹感。'}]},dinner:{kcal:420,items:[{n:'蔬菜汤 1 碗',how:'番茄白菜煮汤，少油。'},{n:'豆腐 150g',how:'切块烫一下。'},{n:'米饭 100g',how:'小半碗。'}]},snack:{kcal:120,items:[{n:'水果 1 份（约 200g）',how:'苹果或橙子。'}]}};
 
-/* 状态 */
 function blankDay(){return {meals:[],exercises:[],water:0,weight:null,sleep:null,mood:null,bowel:0,period:false,waist:null,hip:null,thigh:null,calf:null,arm:null,note:''};}
 function defaultStartDate(){return addDays(todayStr(),2);}
 function defaultState(){
@@ -340,7 +337,6 @@ function calcBMR(){
 }
 function calcTDEE(){const b=calcBMR();return b?Math.round(b*1.25):0;}
 
-/* 目标日期与忌口 */
 function targetDateOf(){
   const p=state.profile;
   if(p.targetDate) return p.targetDate;
@@ -360,7 +356,6 @@ function filterMenuItems(items,list){
   return {allowed,removed};
 }
 
-/* 周期规则 */
 function dayNumber(ds){return diffDays(state.profile.startDate,ds)+1;}
 function isBootDay(ds){const n=dayNumber(ds);return n>=1&&n<=7;}
 function isPeriodDay(ds){return !!getDay(ds).period;}
@@ -415,7 +410,6 @@ function renderNav(){
   document.getElementById('tabbar').innerHTML=TABS.map(t=>`<button class="tab ${state.tab===t.id?'on':''}" data-act="tab" data-tab="${t.id}">${ICONS[t.id]}<span>${t.name}</span></button>`).join('');
 }
 
-/* 首次设置页 */
 function pageSetup(){
   const defStart=defaultStartDate();
   return `<div class="page setup-wrap">
@@ -500,11 +494,9 @@ function saveSetup(){
   save(); render();
 }
 
-/* 红线提醒 */
 function redlineCard(){return `<section class="redline"><div class="rl-head"><span class="rl-icon">🚫</span><span class="rl-title">红线提醒</span></div><div class="rl-body"><b>不点外卖 · 不给吃的花钱</b><br>外卖 = 溢价 + 配送费 + 包装费 + 看不见的油盐。<br>想吃什么，买菜自己做。钱花在菜市场，不花在骑手身上。<br>每次想点外卖，先问自己一句：<b>能不能自己做？</b></div></section>`;}
 function redlineMini(){return `<div class="redline" style="padding:11px 14px"><div class="rl-body" style="font-size:12.5px">🚫 <b>不点外卖</b>：记录前先问一句「这顿能不能自己做」。买菜自己做，钱和健康都省下来。</div></div>`;}
 
-/* 推荐饮食 */
 function dayIndexFor(ds){const start=parseDS(state.profile.startDate);const d=parseDS(ds);const n=Math.floor((d-start)/86400000);return ((n%MENU_DB.length)+MENU_DB.length)%MENU_DB.length;}
 function getRecommendation(ds){
   if(isLiquidDay(ds)){const n=dayNumber(ds);const idx=((n%LIQUID_MENU.length)+LIQUID_MENU.length)%LIQUID_MENU.length;return {type:'liquid',data:LIQUID_MENU[idx]};}
@@ -528,7 +520,6 @@ function dishList(items){
   return html;
 }
 
-/* 今日页 */
 function dayBanner(ds){
   const d=getDay(ds),wd=parseDS(ds).getDay();
   if(d.period&&(wd===1||wd===4))return `<div class="fast-banner period"><div class="fb-t">🌸 经期特护日 · 不断食</div><div class="fb-s">经期自动跳过断食日，按正常日吃，预算 ${state.profile.kcalBudget} kcal。多吃蛋白质和热食，注意保暖。</div></div>`;
@@ -637,7 +628,6 @@ function pageToday(){
   </div>`;
 }
 
-/* 食物页 */
 function pageFood(){
   const ds=todayStr(),d=getDay(ds),p=state.profile,intake=sumKcal(d);
   const defs={breakfast:'早餐',lunch:'午餐',dinner:'晚餐',snack:'加餐'},groups=[];
@@ -673,7 +663,6 @@ function recommendCard(ds){
   </section>`;
 }
 
-/* 健康页：动态目标日期和阶段计划 */
 function buildStages(startW,targetW,totalWeeks){
   const safeW=Math.max(4,Math.round(totalWeeks));
   const cuts=[0,Math.round(safeW/4),Math.round(safeW/2),Math.round(safeW*3/4),safeW];
@@ -789,7 +778,6 @@ function kcalChart(){
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><line x1="${pad}" y1="${budgetY}" x2="${W-pad}" y2="${budgetY}" stroke="#f2994a" stroke-width="1.5" stroke-dasharray="5 4"/>${arr.map((a,i)=>{const x=pad+(W-2*pad)*((i+0.5)/7)-bw/2,hgt=(H-2*pad)*(a.k/mx),y=H-pad-hgt;let col='#f5d27a';if(a.k>a.budget)col='#e05c5c';else if(a.today)col='#dda63a';if(a.liquid)col=a.k>a.budget?'#e05c5c':'#8ec5f0';if(a.mantou)col=a.k>a.budget?'#e05c5c':'#f5b3c5';if(a.cheat)col=a.k>a.budget?'#e05c5c':'#f7c99b';return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" rx="5" fill="${col}"/><text x="${(x+bw/2).toFixed(1)}" y="${H-2}" font-size="10" fill="#8ba0ad" text-anchor="middle">${['日','一','二','三','四','五','六'][parseDS(a.ds).getDay()]}</text>`;}).join('')}</svg><div class="muted" style="text-align:center;margin-top:6px">蓝=液断日 · 粉=馒头断日 · 橙=放纵餐日 · 黄=正常日 · 红=超预算</div>`;
 }
 
-/* 记录页 */
 let selDate=null;
 function pageRecord(){
   const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),startWD=first.getDay(),daysInMonth=new Date(y,m+1,0).getDate(),todayDS=todayStr();
@@ -832,7 +820,6 @@ function reportBody(){
   return `<div class="stat-grid"><div class="stat"><div class="k">${label}打卡</div><div class="v">${r.checked}<span class="u"> / ${r.days} 天</span></div></div><div class="stat"><div class="k">平均摄入</div><div class="v">${r.avgIntake||'--'}<span class="u"> kcal</span></div></div><div class="stat"><div class="k">体重变化</div><div class="v" style="color:${r.weightChange!==null&&r.weightChange<=0?'var(--green)':'var(--orange)'}">${r.weightChange===null?'--':(wSign+wAbs)}<span class="u"> 斤</span></div></div><div class="stat"><div class="k">平均体重</div><div class="v">${r.avgWeight||'--'}<span class="u"> 斤</span></div></div><div class="stat"><div class="k">运动消耗</div><div class="v">${r.totalBurn}<span class="u"> kcal</span></div></div><div class="stat"><div class="k">运动次数</div><div class="v">${r.exCount}<span class="u"> 次</span></div></div><div class="stat"><div class="k">饮水达标</div><div class="v">${r.waterOk}<span class="u"> 天</span></div></div><div class="stat"><div class="k">排便</div><div class="v">${r.bowelTotal}<span class="u"> 次 / ${r.bowelDays} 天</span></div></div><div class="stat"><div class="k">平均睡眠</div><div class="v">${r.avgSleep||'--'}<span class="u"> 小时</span></div></div><div class="stat"><div class="k">平均心情</div><div class="v">${moodTxt}</div></div><div class="stat"><div class="k">腰围变化</div><div class="v">${r.waistChange===null?'--':(waistSign+waistAbs)}<span class="u"> cm</span></div></div><div class="stat"><div class="k">记录天数</div><div class="v">${r.days}<span class="u"> 天</span></div></div></div><div class="report-note">${note}</div>`;
 }
 
-/* 玩法页 */
 function pagePlay(){
   const pts=totalPoints(),r=rankOf(pts),nx=nextRank(pts),prog=nx?Math.min(pts/nx,1):1;
   return `<div class="page">
@@ -848,8 +835,9 @@ function pagePlay(){
   </div>`;
 }
 
-/* 弹窗 */
-function openModal(html){document.getElementById('modalRoot').innerHTML=`<div class="mask" data-act="closeModal"><div class="modal" onclick="event.stopPropagation()">${html}</div></div>`;}
+function openModal(html){
+  document.getElementById('modalRoot').innerHTML=`<div class="mask"><div class="modal">${html}</div></div>`;
+}
 function closeModal(){document.getElementById('modalRoot').innerHTML='';}
 function editWeight(){
   const cur=getDay(todayStr()).weight||latestWeight();
@@ -901,12 +889,11 @@ function saveProfile(){
   save();closeModal();render();
 }
 
-/* 食物抽屉 */
 const sheetState={type:'breakfast',query:'',photo:null,selected:null,grams:100};
 function openFoodSheet(type){
   sheetState.type=type;sheetState.query='';sheetState.photo=null;sheetState.selected=null;sheetState.grams=100;
   const names={breakfast:'早餐',lunch:'午餐',dinner:'晚餐',snack:'加餐'};
-  document.getElementById('modalRoot').innerHTML=`<div class="sheetmask" id="sheetMask"><div class="sheet" onclick="event.stopPropagation()"><div class="sheet-h"><h3>添加到 ${names[type]}</h3><button data-act="closeSheet">✕</button></div><div class="sheet-b"><div class="redline" style="padding:10px 14px;margin-bottom:12px"><div class="rl-body" style="font-size:12px">🚫 <b>能不点外卖就不点</b>：买菜自己做，钱和健康都省下来。</div></div><div id="photoArea"><label class="photo-add"><input type="file" accept="image/*" capture="environment" id="photoInput" hidden>📷 拍照 / 上传食物照片（可选）</label></div><input class="search" id="foodSearch" placeholder="搜索食物，如：米饭 / 鸡胸肉 / 苹果" autocomplete="off"><div id="foodList"></div></div><div class="sheet-f" id="sheetFoot"><div class="sf-hint">选择一种食物</div></div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="sheetmask" id="sheetMask"><div class="sheet"><div class="sheet-h"><h3>添加到 ${names[type]}</h3><button data-act="closeSheet">✕</button></div><div class="sheet-b"><div class="redline" style="padding:10px 14px;margin-bottom:12px"><div class="rl-body" style="font-size:12px">🚫 <b>能不点外卖就不点</b>：买菜自己做，钱和健康都省下来。</div></div><div id="photoArea"><label class="photo-add"><input type="file" accept="image/*" capture="environment" id="photoInput" hidden>📷 拍照 / 上传食物照片（可选）</label></div><input class="search" id="foodSearch" placeholder="搜索食物，如：米饭 / 鸡胸肉 / 苹果" autocomplete="off"><div id="foodList"></div></div><div class="sheet-f" id="sheetFoot"><div class="sf-hint">选择一种食物</div></div></div></div>`;
   document.getElementById('sheetMask').addEventListener('click',e=>{if(e.target.id==='sheetMask')closeSheet();});
   const si=document.getElementById('foodSearch');si.addEventListener('input',()=>{sheetState.query=si.value;renderFoodList();});bindPhotoInput();renderFoodList();
 }
@@ -925,30 +912,26 @@ function renderSheetFoot(){
   const gi=document.getElementById('gramsInput');gi.addEventListener('input',()=>{sheetState.grams=Math.max(1,parseInt(gi.value)||1);document.getElementById('sfKcal').textContent=Math.round(sel.k*sheetState.grams/100)+' kcal';});
 }
 
-/* 运动抽屉 */
 const exState={met:null,minutes:30,link:''};
 function openExerciseSheet(){
   exState.met=null;exState.minutes=30;exState.link='';
-  document.getElementById('modalRoot').innerHTML=`<div class="sheetmask" id="exMask"><div class="sheet" onclick="event.stopPropagation()"><div class="sheet-h"><h3>添加运动</h3><button data-act="closeExercise">✕</button></div><div class="sheet-b"><div id="exList"></div><div style="margin-top:14px"><div class="muted" style="margin-bottom:6px">视频链接（选填）</div><input class="search" id="exLink" placeholder="粘贴运动视频链接" style="margin-bottom:0"></div></div><div class="sheet-f" id="exFoot"></div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="sheetmask" id="exMask"><div class="sheet"><div class="sheet-h"><h3>添加运动</h3><button data-act="closeExercise">✕</button></div><div class="sheet-b"><div id="exList"></div><div style="margin-top:14px"><div class="muted" style="margin-bottom:6px">视频链接（选填）</div><input class="search" id="exLink" placeholder="粘贴运动视频链接" style="margin-bottom:0"></div></div><div class="sheet-f" id="exFoot"></div></div></div>`;
   document.getElementById('exMask').addEventListener('click',e=>{if(e.target.id==='exMask')closeExSheet();});renderExList();
 }
 function closeExSheet(){document.getElementById('modalRoot').innerHTML='';}
 function renderExList(){const el=document.getElementById('exList');if(!el)return;el.innerHTML=MET_DB.map(m=>{const sel=exState.met===m.n;return `<div class="fi ${sel?'sel':''}" data-act="pickEx" data-name="${esc(m.n)}"><div class="fi-l"><div class="fi-n">${esc(m.n)}</div><div class="fi-s">MET ${m.m}</div></div><div class="fi-r"><b>${calcBurn(m.m,exState.minutes)}</b><span>kcal / ${exState.minutes}分钟</span></div></div>`;}).join('');renderExFoot();}
 function renderExFoot(){const el=document.getElementById('exFoot');if(!el)return;const m=MET_DB.find(x=>x.n===exState.met);if(!m){el.innerHTML='<div class="sf-hint">选择一种运动</div>';return;}el.innerHTML=`<div class="sf-row"><span class="sf-name">${esc(m.n)}</span><span class="sf-sub">MET ${m.m}</span></div><div class="sf-row2"><div class="grams"><input type="number" id="exMin" value="${exState.minutes}" min="1"> 分钟</div><div class="sf-kcal" id="exKcal">${calcBurn(m.m,exState.minutes)} kcal</div><button class="btn-primary" data-act="confirmEx">添加</button></div>`;const mi=document.getElementById('exMin');mi.addEventListener('input',()=>{exState.minutes=Math.max(1,parseInt(mi.value)||1);document.getElementById('exKcal').textContent=calcBurn(m.m,exState.minutes)+' kcal';});}
 
-/* 小结 */
 function showSummary(){
   const ds=todayStr(),d=getDay(ds),p=state.profile,intake=sumKcal(d),burn=sumBurn(d);
   openModal(`<h3>🌙 今日小结</h3><div style="font-size:13.5px;line-height:1.9;color:#3d5147"><div class="rowb" style="padding:4px 0"><span>摄入</span><b>${intake} kcal</b></div><div class="rowb" style="padding:4px 0"><span>预算</span><b>${todayBudget(ds)} kcal</b></div><div class="rowb" style="padding:4px 0"><span>运动消耗</span><b style="color:var(--pink)">${burn} kcal</b></div><div class="rowb" style="padding:4px 0"><span>饮水</span><b>${d.water||0} / ${p.waterGoal} 杯 · ${(d.water||0)*(p.cupSize||0)}ml</b></div><div class="rowb" style="padding:4px 0"><span>睡眠</span><b>${d.sleep||'--'} 小时</b></div><div class="rowb" style="padding:4px 0"><span>心情</span><b>${d.mood?['😞','😕','😐','🙂','😄'][d.mood-1]:'--'}</b></div><div class="rowb" style="padding:4px 0"><span>排便</span><b>${d.bowel||0} 次</b></div><div class="rowb" style="padding:4px 0"><span>围度</span><b>${d.waist?d.waist+' cm':'--'}</b></div><div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">${summaryText(ds)}</div></div><div class="row"><button class="btn-primary" style="flex:1" data-act="closeModal">知道了</button></div>`);
 }
 
-/* 图片压缩 & Toast */
 function compressImage(file,maxW=420,q=0.68){
   return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,maxW/img.width);const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q));};img.onerror=rej;img.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});
 }
 function showToast(msg){const div=document.createElement('div');div.textContent=msg;div.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(30,50,40,.92);color:#fff;padding:11px 20px;border-radius:99px;font-size:13px;z-index:999;max-width:80%;text-align:center;animation:fadeIn .2s;';document.body.appendChild(div);setTimeout(()=>div.remove(),3200);}
 
-/* ICS */
 function icsTime(ds,hm){return ds.replace(/-/g,'')+'T'+hm.replace(':','')+'00';}
 function nextWeekday(ds,wd){let d=parseDS(ds);for(let i=0;i<7;i++){if(d.getDay()===wd)return fmt(d);d.setDate(d.getDate()+1);}return ds;}
 function buildICS(){
@@ -962,8 +945,8 @@ function buildICS(){
   lines.push('END:VCALENDAR');return lines.join('\r\n');
 }
 
-/* 事件 */
 document.addEventListener('click',e=>{
+  if(e.target.classList && e.target.classList.contains('mask')){closeModal();return;}
   const t=e.target.closest('[data-act]');if(!t)return;
   const act=t.dataset.act,ds=todayStr();
   switch(act){
@@ -1014,7 +997,6 @@ document.addEventListener('change',e=>{
   const act=e.target.dataset.act;
   if(['setBudget','setCupSize','setWaterGoal','setStartDate','setTargetDate','setRemindTime'].includes(act)){
     if(act==='setStartDate'&&e.target.value){
-      const oldStart=state.profile.startDate;
       state.profile.startDate=e.target.value;
       if(state.profile.targetDate && diffDays(state.profile.startDate,state.profile.targetDate)<7){
         state.profile.targetDate=addDays(state.profile.startDate,112);
@@ -1029,7 +1011,6 @@ document.addEventListener('change',e=>{
   }
 });
 
-/* 21:00 小结 */
 function checkSummary(){
   if(!state.profile.setupDone)return;
   const now=new Date(),ds=todayStr();
@@ -1039,7 +1020,6 @@ function checkSummary(){
   }
 }
 setInterval(checkSummary,30000);
-/* 运动提醒 */
 function checkRemind(){
   if(!state.profile.setupDone||!state.profile.remindOn)return;
   const now=new Date(),ds=todayStr();
